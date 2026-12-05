@@ -1,0 +1,8 @@
+# Compiled C executables and object files
+*.exe
+*.out
+*.o
+*.obj
+
+# Profiling output
+gmon.out
