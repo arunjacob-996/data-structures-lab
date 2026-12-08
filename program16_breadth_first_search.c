@@ -1,51 +1,67 @@
 #include <stdio.h>
+
+#define MAX 20
+
+int graph[MAX][MAX];
+int visited[MAX] = {0};
+int queue[MAX];
+int front = -1, rear = -1;
 int n;
-void bfs(int curr, int am[][n], int visited[], int n) {
-   int queue[n], front = 0, rear = 0;
-   queue[rear++] = curr;
-   visited[curr] = 1;
-   while (front < rear) {
-      curr = queue[front++];
-      printf("%d ", curr);
-      for (int j = 0; j < n; j++) {
-         if (am[curr][j] == 1 && visited[j] == 0) {
-            queue[rear++] = j;
-            visited[j] = 1;
-         }
-      }
-  }
-}
-int main() {
-   int x, y, start;
-   char ch;
-   printf("Enter the number of nodes: ");
-   scanf("%d", &n);
-   int am[n][n], visited[n];
-   for(int i = 0; i < n; i++)
-      for(int j = 0; j < n; j++)
-         am[i][j] = 0;
-   for(int i = 0; i < n; i++)
-      visited[i] = 0;
-   do{
-      printf("Enter the start node: ");
-      scanf("%d", &x);
-      printf("Enter the end node: ");
-      scanf("%d", &y);
-      if(x < 0 || x >= n || y < 0 || y >= n){
-         printf("Enter a valid node");
-         continue;
-      }
-      am[x][y] = 1;
-      am[y][x] = 1;
-      printf("\nDo you want to continue?(y/n): ");
-      scanf(" %c", &ch);
-   }while(ch == 'y' || ch == 'Y');
-   while(1) {
-      printf("Enter the starting node: ");
-      scanf("%d", &start);
-      if(start >= 0 && start < n)
-         break;
+
+void BFS(int v)
+{
+    int i;
+
+    visited[v] = 1;
+
+    rear++;
+    queue[rear] = v;
+
+    front = 0;
+
+    while(front <= rear)
+    {
+        v = queue[front];
+        front++;
+
+        printf("%d ", v);
+
+        for(i = 0; i < n; i++)
+        {
+            if(graph[v][i] == 1 && !visited[i])
+            {
+                visited[i] = 1;
+
+                rear++;
+                queue[rear] = i;
+            }
+        }
     }
-    bfs(start, am, visited, n);
+}
+
+int main()
+{
+    int i, j, start;
+
+    printf("Enter Number of Vertices:");
+    scanf("%d", &n);
+
+    printf("Enter The Adjacency Matrix:");
+
+    for(i = 0; i < n; i++)
+    {
+        for(j = 0; j < n; j++)
+        {
+            scanf("%d", &graph[i][j]);
+        }
+    }
+
+    printf("Enter Starting Vertex:");
+    scanf("%d", &start);
+
+    printf("BFS Traversal: ");
+
+    BFS(start);
+
     return 0;
 }
