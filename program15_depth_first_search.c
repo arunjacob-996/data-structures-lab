@@ -1,46 +1,51 @@
 #include <stdio.h>
+
+#define MAX 20
+
+int graph[MAX][MAX];
+int visited[MAX] = {0};
 int n;
-void dfs(int curr, int am[][n], int visited[], int n){
-   if(visited[curr] == 0){
-      printf("%d ", curr);
-      int i;
-      visited[curr] = 1;
-      for(i = 0; i < n; i++)
-         if((am[curr][i] == 1) && (visited[i] == 0))
-             dfs(i, am, visited, n);
-   }
+
+void DFS(int v)
+{
+    int i;
+
+    visited[v] = 1;
+
+    printf("%d ", v);
+
+    for(i = 0; i < n; i++)
+    {
+        if(graph[v][i] == 1 && !visited[i])
+        {
+            DFS(i);
+        }
+    }
 }
-int main() {
-   int x, y, start;
-   char ch;
-   printf("Enter the number of nodes: ");
-   scanf("%d", &n);
-   int am[n][n], visited[n];
-   for(int i = 0; i < n; i++)
-      for(int j = 0; j < n; j++)
-         am[i][j] = 0;
-   for(int i = 0; i < n; i++)
-      visited[i] = 0;
-   do{
-      printf("Enter the start node: ");
-      scanf("%d", &x);
-      printf("Enter the end node: ");
-      scanf("%d", &y);
-      if(x < 0 || x >= n || y < 0 || y >= n){
-         printf("Enter a valid node");
-         continue;
-      }
-      am[x][y] = 1;
-      am[y][x] = 1;
-      printf("\nDo you want to continue?(y/n): ");
-      scanf(" %c", &ch);
-   }while(ch == 'y' || ch == 'Y');
-   while(1) {
-      printf("Enter the starting node: ");
-      scanf("%d", &start);
-      if(start >= 0 && start < n)
-         break;
-   }
-   dfs(start, am, visited, n);
-   return 0;
+
+int main()
+{
+    int i, j, start;
+
+    printf("Enter Number of Vertices:");
+    scanf("%d", &n);
+
+    printf("Enter The Adjacency Matrix:");
+
+    for(i = 0; i < n; i++)
+    {
+        for(j = 0; j < n; j++)
+        {
+            scanf("%d", &graph[i][j]);
+        }
+    }
+
+    printf("Enter Starting Vertex:");
+    scanf("%d", &start);
+
+    printf("DFS Traversal: ");
+
+    DFS(start);
+
+    return 0;
 }
