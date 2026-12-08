@@ -1,69 +1,109 @@
-#include<stdio.h>
-#include<stdlib.h>
-#define MAX 5
-int front = -1, rear = -1;
-int queue[MAX];
-void enqueue() {
-   int value;
-   if(((rear + 1) % MAX) == front){
-      printf("Overflow occurred\n");
-      return;
-   }
-   if(front == -1)
-      front = 0;
-   rear = (rear + 1) % MAX;
-   printf("Enter the value: ");
-   scanf("%d", &value);
-   queue[rear] = value;
-   printf("Inserted successfully\n");
+#include <stdio.h>
+
+int n;
+
+void enqueue(int a[], int *front, int *rear)
+{
+    if ((*rear + 1) % n == *front)
+    {
+        printf("Queue OverFlow");
+        return;
+    }
+
+    int item;
+    if (*front == -1)
+    {
+        *front = 0;
+        *rear = 0;
+    }
+    else
+    {
+        *rear = (*rear + 1) % n;
+    }
+
+    printf("Enter Item To Insert:");
+    scanf("%d", &item);
+    a[*rear] = item;
 }
-void dequeue() {
-   if(rear == -1){
-      printf("Underflow occurred\n");
-      return;
-   }
-   if(front == rear)
-      front = rear = -1;
-   else
-      front = (front + 1) % MAX;
-printf("Deleted successfully\n");
+
+void display(int a[], int *front, int *rear)
+{
+    if (*front == -1)
+    {
+        printf("Stack is Empty");
+    }
+    else
+    {
+        int temp = *front;
+        while (1)
+        {
+            printf("%d ", a[temp]);
+            if (temp == *rear)
+            {
+                break;
+            }
+            else
+            {
+                temp = (temp + 1) % n;
+            }
+        }
+    }
 }
-void display() {
-   if(rear == -1) {
-      printf("Queue is empty\n");
-      return;
-   }
-   printf("Elements of queue: ");
-   int i = front;
-   while(1){
-      printf("%d ", queue[i]);
-      if(i == rear)
-         break;
-      else
-       i = (i+1) % MAX;
-  }
-  printf("\n");
+
+void dequeue(int a[], int *front, int *rear)
+{
+    if (*front == -1)
+    {
+        printf("Queue underflow");
+        return;
+    }
+    else if (*front == *rear)
+    {
+        *front = -1;
+        *front = -1;
+    }
+    else
+    {
+        *front = (*front + 1) % n;
+    }
 }
-int main() {
-   int choice;
-   while(1) {
-      printf("\n1.ENQUEUE \n2.DEQUEUE \n3.DISPLAY \n4.EXIT \n");
-      printf("Enter your choice: ");
-      scanf("%d", &choice);
-      switch(choice) {
-         case 1:
-           enqueue();
-           break;
-         case 2:
-           dequeue();
-           break;
-         case 3:
-           display();
-           break;
-         case 4:
-           exit(0);
-         default: printf("Invalid input\n");
-      }
-   }
-   return 0;
+
+int main()
+{
+    printf("Enter The Size of Queue:");
+    scanf("%d", &n);
+    int a[n];
+    int front = -1;
+    int rear = -1;
+
+    while (1)
+    {
+        int ch;
+        printf("\n---Menu---\n");
+        printf("1.Enqueue\n");
+        printf("2.Dequeue\n");
+        printf("3.Display\n");
+        printf("4.Exit\n");
+        printf("Enter Your Choice:");
+        scanf("%d", &ch);
+
+        switch (ch)
+        {
+            case 1:
+                enqueue(a, &front, &rear);
+                break;
+            case 2:
+                dequeue(a, &front, &rear);
+                break;
+            case 3:
+                display(a, &front, &rear);
+                break;
+            case 4:
+                return 0;
+            default:
+                printf("Invalid Choice");
+        }
+    }
+
+    return 0;
 }
