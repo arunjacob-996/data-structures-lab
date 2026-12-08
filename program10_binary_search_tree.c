@@ -130,6 +130,26 @@ void preorder(struct node* root)
     }
 }
 
+void inorder(struct node* root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+void postorder(struct node* root)
+{
+    if (root != NULL)
+    {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
 int main()
 {
     struct node *root = NULL;
@@ -143,8 +163,10 @@ int main()
         printf("1.Insert\n");
         printf("2.Delete\n");
         printf("3.Search\n");
-        printf("4.Preorder\n");
-        printf("5.Exit\n");
+        printf("4.Inorder\n");
+        printf("5.Preorder\n");
+        printf("6.Postorder\n");
+        printf("7.Exit\n");
         printf("Enter Your Choice:");
         scanf("%d", &ch);
 
@@ -167,7 +189,7 @@ int main()
                 }
                 else
                 {
-                    printf("Element Not Found in The Tree");
+                    printf("Element Not Found in The Tree\n");
                 }
 
                 preorder(root);
@@ -186,14 +208,28 @@ int main()
                 break;
 
             case 4:
-                preorder(root);
+                printf("Inorder Traversal: ");
+                inorder(root);
+                printf("\n");
                 break;
 
             case 5:
+                printf("Preorder Traversal: ");
+                preorder(root);
+                printf("\n");
+                break;
+
+            case 6:
+                printf("Postorder Traversal: ");
+                postorder(root);
+                printf("\n");
+                break;
+
+            case 7:
                 return 0;
 
             default:
-                printf("Invalid Entry!!!");
+                printf("Invalid Entry!!!\n");
         }
     }
 }
